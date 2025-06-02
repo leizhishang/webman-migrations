@@ -43,7 +43,7 @@ class CreateSeed extends AbstractCommand
                 $path
             ));
         }
-        $output->writeln("<info>Seed created</info> $path");
+        $output->writeln("<info>Seed Success</info> $path");
 
         return 0;
     }

@@ -67,6 +67,6 @@ class CreateMigration extends AbstractCommand
             $table,
             $create
         );
-        $this->output->writeln("<info>Created Migration:</info> {$file}");
+        $this->output->writeln("<info>Migration Success:</info> {$file}");
     }
 }
