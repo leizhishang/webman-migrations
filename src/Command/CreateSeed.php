@@ -9,7 +9,8 @@ use Illuminate\Database\Migrations\DatabaseMigrationRepository;
 
 class CreateSeed extends AbstractCommand
 {
-    protected static $defaultName = 'seed:create';
+    protected static $defaultName = 'seed:make';
+
     protected DatabaseMigrationRepository $repository;
 
     protected function configure()

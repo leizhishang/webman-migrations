@@ -13,7 +13,8 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 class CreateMigration extends AbstractCommand
 {
-    protected static $defaultName = 'migrate:create';
+    protected static $defaultName = 'migrate:make';
+
     protected MigrationCreator $creator;
 
     protected function configure()

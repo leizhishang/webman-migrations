@@ -8,7 +8,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 class CreateDatabase extends AbstractCommand
 {
-    protected static $defaultName = 'create:database';
+    protected static $defaultName = 'make:database';
 
     protected function configure()
     {

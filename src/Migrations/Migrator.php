@@ -51,7 +51,7 @@ class Migrator extends \Illuminate\Database\Migrations\Migrator
         }
 
         if (count($migrations) === 0) {
-            $this->note('<info>Nothing to rollback.</info>');
+            $this->output->writeln('<info>Nothing to rollback.</info>');
 
             return [];
         }
