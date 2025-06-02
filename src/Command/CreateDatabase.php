@@ -20,7 +20,7 @@ class CreateDatabase extends AbstractCommand
         parent::configure();
     }
 
-    public function execute(InputInterface $input, OutputInterface $output):int
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
 
         $this->bootstrap($input, $output);

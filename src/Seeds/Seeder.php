@@ -6,7 +6,8 @@ use Illuminate\Database\Connection;
 use Illuminate\Database\Query\Builder;
 
 abstract class Seeder
-{    /**
+{
+    /**
      * Enables, if supported, wrapping the migration within a transaction.
      *
      * @var bool
@@ -59,6 +60,7 @@ abstract class Seeder
     {
         return $this->getDb()->table($name);
     }
+
     /**
      * Run the database seeds.
      *

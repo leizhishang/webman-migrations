@@ -7,7 +7,7 @@ class Migrator extends \Illuminate\Database\Migrations\Migrator
     /**
      * Resolve a migration instance from a file.
      *
-     * @param  string  $file
+     * @param string $file
      * @return object
      */
     public function resolve($file)
@@ -22,7 +22,7 @@ class Migrator extends \Illuminate\Database\Migrations\Migrator
     /**
      * Resolve a migration instance from a migration path.
      *
-     * @param  string  $path
+     * @param string $path
      * @return object
      */
     protected function resolvePath(string $path)

@@ -25,22 +25,22 @@ class Migrate extends AbstractCommand
             ->addOption('dry-run', 'x', InputOption::VALUE_NONE, 'Dump query to standard output instead of executing it')
             ->addOption('step', 's', InputOption::VALUE_REQUIRED, 'Force the migrations to be run so they can be rolled back individually', 1)
             ->addOption('force', null, InputOption::VALUE_NONE, 'Force the operation to run when in production')
-            ->addOption('path','p',InputOption::VALUE_OPTIONAL, 'file path')
+            ->addOption('path', 'p', InputOption::VALUE_OPTIONAL, 'file path')
             ->setHelp('Runs all available migrations' . PHP_EOL);
 
         parent::configure();
     }
 
-    public function execute(InputInterface $input, OutputInterface $output):int
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->bootstrap($input, $output);
 
-        if (! $this->confirmToProceed()) {
+        if (!$this->confirmToProceed()) {
             return 0;
         }
-        $migrationPath=$this->getMigrationPath();
+        $migrationPath = $this->getMigrationPath();
         if ($input->getOption('path')) {
-            $migrationPath = $migrationPath.DIRECTORY_SEPARATOR.$input->getOption('path');
+            $migrationPath = $migrationPath . DIRECTORY_SEPARATOR . $input->getOption('path');
         }
         $this->repository = new DatabaseMigrationRepository($this->getDb(), $this->getMigrationTable());
         $this->migrator = new Migrator($this->repository, $this->getDb(), new Filesystem());
@@ -55,7 +55,7 @@ class Migrate extends AbstractCommand
             $this->migrator->setOutput(new OutputStyle($input, $output))
                 ->run([$migrationPath], [
                     'pretend' => $this->input->getOption('dry-run'),
-                    'step' => (int)$this->input->getOption('step'),
+                    'step'    => (int)$this->input->getOption('step'),
                 ]);
         });
 
@@ -69,7 +69,7 @@ class Migrate extends AbstractCommand
      */
     protected function prepareDatabase()
     {
-        if (! $this->migrator->repositoryExists()) {
+        if (!$this->migrator->repositoryExists()) {
             $this->call('migrate:install', array_filter([
                 '--database' => $this->database,
             ]));

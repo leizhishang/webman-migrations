@@ -21,11 +21,11 @@ class MigrateInstall extends AbstractCommand
         parent::configure();
     }
 
-    public function execute(InputInterface $input, OutputInterface $output):int
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->bootstrap($input, $output);
 
-        if (! $this->confirmToProceed()) {
+        if (!$this->confirmToProceed()) {
             return 0;
         }
 

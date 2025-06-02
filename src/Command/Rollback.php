@@ -42,7 +42,7 @@ class Rollback extends AbstractCommand
         parent::configure();
     }
 
-    public function execute(InputInterface $input, OutputInterface $output):int
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->bootstrap($input, $output);
         $this->repository = new DatabaseMigrationRepository($this->getDb(), $this->getMigrationTable());
@@ -50,10 +50,10 @@ class Rollback extends AbstractCommand
         $this->migrator->setOutput($output);
         $this->migrator->usingConnection($this->database, function () {
             $this->migrator->rollback([$this->getMigrationPath()], [
-                    'pretend' => $this->input->getOption('dry-run'),
-                    'step' => (int)$this->input->getOption('step'),
-                    'migration' => $this->input->getOption('migration'),
-                ]);
+                'pretend'   => $this->input->getOption('dry-run'),
+                'step'      => (int)$this->input->getOption('step'),
+                'migration' => $this->input->getOption('migration'),
+            ]);
         });
 
         return 0;

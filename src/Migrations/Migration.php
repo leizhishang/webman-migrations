@@ -20,5 +20,6 @@ abstract class Migration extends \Illuminate\Database\Migrations\Migration
     }
 
     abstract public function up(): void;
+
     abstract public function down(): void;
 }

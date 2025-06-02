@@ -39,8 +39,8 @@ abstract class AbstractCommand extends Command
     {
         $this->configFile = (string)$input->getOption('config');
         $this->config = config('plugin.leizhishang.migrations.app');
-        $this->environment =  $this->config['default_environment'];
-        $this->database =  $input->getOption('database');
+        $this->environment = $this->config['default_environment'];
+        $this->database = $input->getOption('database');
 
         if ($this->configFile === null) {
             $this->output->writeln('<danger>could not find nothing configuration a file. Set throught --config option or environment variable ELMIGRATOR_CONFIG</danger>');
@@ -97,7 +97,7 @@ abstract class AbstractCommand extends Command
      * This method only asks for confirmation in production.
      *
      * @param string $warning
-     * @param  Closure|bool|null  $callback
+     * @param Closure|bool|null $callback
      * @return bool
      */
     public function confirmToProceed(string $warning = 'Application In Production!', $callback = null): bool
@@ -110,7 +110,7 @@ abstract class AbstractCommand extends Command
             }
             $this->output->writeln("<fg=yellow>$warning</>");
             $confirmed = $this->confirm('Do you really wish to run this command?');
-            if (! $confirmed) {
+            if (!$confirmed) {
                 $this->output->writeln('<comment>Command Cancelled!</comment>');
                 return false;
             }
@@ -134,7 +134,7 @@ abstract class AbstractCommand extends Command
      * Call another console command.
      *
      * @param string $command
-     * @param  array   $arguments
+     * @param array $arguments
      * @return int
      */
     public function call(string $command, array $arguments = []): int

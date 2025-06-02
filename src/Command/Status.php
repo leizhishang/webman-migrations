@@ -26,7 +26,7 @@ class Status extends AbstractCommand
         parent::configure();
     }
 
-    public function execute(InputInterface $input, OutputInterface $output):int
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->bootstrap($input, $output);
         $this->repository = new DatabaseMigrationRepository($this->getDb(), $this->getMigrationTable());
@@ -34,7 +34,7 @@ class Status extends AbstractCommand
         $this->migrator->setOutput($output);
 
         $this->migrator->usingConnection($this->database, function () use ($output) {
-            if (! $this->migrator->repositoryExists()) {
+            if (!$this->migrator->repositoryExists()) {
                 $output->writeln('<error>The migration table is not installed</error>');
 
                 return 1;
@@ -55,8 +55,8 @@ class Status extends AbstractCommand
     /**
      * Get the status for the given ran migrations.
      *
-     * @param  array  $ran
-     * @param  array  $batches
+     * @param array $ran
+     * @param array $batches
      * @return Collection
      */
     protected function getStatusFor(array $ran, array $batches): Collection

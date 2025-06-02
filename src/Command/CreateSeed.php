@@ -23,7 +23,7 @@ class CreateSeed extends AbstractCommand
         parent::configure();
     }
 
-    public function execute(InputInterface $input, OutputInterface $output):int
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->bootstrap($input, $output);
         $className = $this->getClassName();
@@ -50,7 +50,7 @@ class CreateSeed extends AbstractCommand
 
     protected function getClassName(): string
     {
-        $className = (string) $this->input->getArgument('name');
+        $className = (string)$this->input->getArgument('name');
 
         if (!preg_match('/^[A-Z][a-zA-Z0-9]*$/', $className)) {
             throw new \InvalidArgumentException(sprintf(

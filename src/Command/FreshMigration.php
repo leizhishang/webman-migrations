@@ -24,11 +24,11 @@ class FreshMigration extends AbstractCommand
         parent::configure();
     }
 
-    public function execute(InputInterface $input, OutputInterface $output):int
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->bootstrap($input, $output);
 
-        if (! $this->confirmToProceed()) {
+        if (!$this->confirmToProceed()) {
             return 1;
         }
 
@@ -47,14 +47,14 @@ class FreshMigration extends AbstractCommand
 
         $this->call('migrate:run', array_filter([
             '--database' => $this->database,
-            '--force' => true,
+            '--force'    => true,
         ]));
 
         if ($this->input->getOption('seed')) {
             $this->call('seed:run', array_filter([
                 '--database' => $this->database,
-                '--seed' => $this->input->getOption('seeder'),
-                '--force' => true,
+                '--seed'     => $this->input->getOption('seeder'),
+                '--force'    => true,
             ]));
         }
 
@@ -81,9 +81,10 @@ class FreshMigration extends AbstractCommand
     protected function dropAllViews()
     {
         $this->getDb()->connection($this->database)
-                    ->getSchemaBuilder()
-                    ->dropAllViews();
+            ->getSchemaBuilder()
+            ->dropAllViews();
     }
+
     /**
      * Drop all database types.
      *
@@ -92,7 +93,7 @@ class FreshMigration extends AbstractCommand
     protected function dropAllTypes()
     {
         $this->getDb()->connection($this->database)
-                    ->getSchemaBuilder()
-                    ->dropAllTypes();
+            ->getSchemaBuilder()
+            ->dropAllTypes();
     }
 }

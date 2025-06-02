@@ -24,7 +24,7 @@ class RunSeed extends AbstractCommand
         parent::configure();
     }
 
-    public function execute(InputInterface $input, OutputInterface $output):int
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->bootstrap($input, $output);
         if (!$this->confirmToProceed()) {
@@ -92,6 +92,7 @@ class RunSeed extends AbstractCommand
     }
 
     private ?array $seeds = null;
+
     private function getSeeds(): array
     {
         if ($this->seeds === null) {

@@ -32,18 +32,18 @@ class CreateMigration extends AbstractCommand
         $this->creator = new MigrationCreator(new Filesystem(), __DIR__ . '/../../data/stubs');
     }
 
-    public function execute(InputInterface $input, OutputInterface $output):int
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->bootstrap($input, $output);
         $name = Str::snake(trim($this->input->getArgument('name')));
         $table = $this->input->getOption('table');
         $create = $this->input->getOption('create') ?: false;
         $path = $this->input->getOption('path') ?: '';
-        if (! $table && is_string($create)) {
+        if (!$table && is_string($create)) {
             $table = $create;
             $create = true;
         }
-        if (! $table) {
+        if (!$table) {
             [$table, $create] = TableGuesser::guess($name);
         }
         $this->writeMigration($name, $table, $create, $path);

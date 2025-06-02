@@ -8,12 +8,12 @@ foreach ($config['connections'] as $key => $value) {
     $capsule->addConnection($value, $key === $config['default'] ? 'default' : $key);
 }
 return [
-    'enable' => true,
+    'enable'              => true,
     'default_environment' => 'development',
-    'paths' => [
+    'paths'               => [
         "migrations" => "database/migrations",
         "seeds"      => "database/seeders"
     ],
-    'migration_table' => 'migrations',
-    'db' => $capsule->getDatabaseManager()
+    'migration_table'     => 'migrations',
+    'db'                  => $capsule->getDatabaseManager()
 ];
