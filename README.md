@@ -1,6 +1,7 @@
 # webman-migration
  和laravel migration 使用方法类似
 - php webman migrate:make create_users_table 生成迁移文件
+- php webman migrate:make update_users_table --table=users生成编辑迁移文件，主要参数--table
 - php webman migrate:make create_users_table --path=admin 生成迁移文件是指定目录
 - php webman migrate:run  执行迁移
 - php webman migrate:run  --path=admin 执行指定目录的迁移
