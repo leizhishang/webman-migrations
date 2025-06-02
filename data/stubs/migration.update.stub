@@ -17,7 +17,7 @@ return new class extends Migration
     public function up(): void
     {
         $this->schema()->table('{{ table }}', function (Blueprint $table) {
-            //
+            //可以添加字段和修改字段
         });
     }
 
@@ -26,8 +26,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        $this->schema()->table('{{ table }}', function (Blueprint $table) {
+        //$this->schema()->table('{{ table }}', function (Blueprint $table) {
             //
-        });
+        //});
     }
 };
