@@ -38,7 +38,7 @@ abstract class AbstractCommand extends Command
     protected function loadConfig(InputInterface $input): void
     {
         $this->configFile = (string)$input->getOption('config');
-        $this->config = config('plugin.eloquent.migrations.app');
+        $this->config = config('plugin.leizhishang.migrations.app');
         $this->environment =  $this->config['default_environment'];
         $this->database =  $input->getOption('database');
 

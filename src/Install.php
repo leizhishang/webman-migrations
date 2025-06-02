@@ -9,7 +9,7 @@ class Install
      * @var array
      */
     protected static $pathRelation = array (
-  'config/plugin/eloquent/migrations' => 'config/plugin/eloquent/migrations',
+  'config/plugin/leizhishang/migrations' => 'config/plugin/leizhishang/migrations',
 );
 
     /**
